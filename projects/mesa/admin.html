@@ -26,12 +26,8 @@ document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.addEventListener('c
 async function loadDashboard(){
  const {data:restaurant,error}=await sb.from('mesa_restaurants').select('*').eq('slug','mesa').maybeSingle();
  if(error)throw error;if(!restaurant)throw new Error('MESA restaurant record was not found.');
- if(!restaurant.owner_id){
-   const {data:claimed,error:claimError}=await sb.from('mesa_restaurants').update({owner_id:state.user.id}).eq('id',restaurant.id).is('owner_id',null).select().maybeSingle();
-   if(claimError)throw claimError;
-   if(!claimed)throw new Error('Another account has already claimed MESA. Contact the project owner.');
-   state.restaurant=claimed;
- }else if(restaurant.owner_id!==state.user.id){throw new Error('This account does not have access to MESA.');}
+ if(!restaurant.owner_id){throw new Error('Owner access is not assigned yet. Create your owner account in Supabase, then provide its User ID so the project owner can securely assign MESA to it.');}
+ else if(restaurant.owner_id!==state.user.id){throw new Error('This account does not have access to MESA.');}
  else state.restaurant=restaurant;
  await refreshData();showApp();
 }
