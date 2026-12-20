@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e7">
+<title>MESA · Owner sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#25251f;--cream:#f5f0e7;--paper:#fffdf8;--rust:#a65337;--muted:#817e73;--line:#e5ded2;--olive:#777b5a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+a{color:inherit}.page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.visual{position:relative;min-height:100vh;overflow:hidden;background:#34352c;color:#f8f3e9;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,72px)}
+.visual:before,.visual:after{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;width:520px;height:520px;right:-190px;top:10%;pointer-events:none}
+.visual:after{width:360px;height:360px;right:-110px;top:20%}
+.visual>*{position:relative;z-index:1}.brand{font:700 29px 'Playfair Display';letter-spacing:.14em}.brand span{color:#c88768}
+.visual-copy{max-width:520px}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c88768}.visual h1{font:500 clamp(42px,5.2vw,72px)/1.08 'Playfair Display';margin:18px 0}.visual-copy p{color:#d0cbbf;line-height:1.8;max-width:390px;font-size:14px}.visual-foot{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b9b4a8}
+.content{display:grid;place-items:center;padding:32px 22px}.card{width:min(420px,100%);background:var(--paper);padding:clamp(28px,4vw,48px);border:1px solid var(--line);box-shadow:0 18px 55px #332c2010}
+.card-brand{font:700 23px 'Playfair Display';letter-spacing:.14em}.card-brand span{color:var(--rust)}.card .eyebrow{margin-top:34px;color:var(--rust)}h2{font:500 38px 'Playfair Display';margin:12px 0 8px}.intro{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 28px}
+.field{display:grid;gap:8px;margin:18px 0}.field label{font-size:10px;letter-spacing:.12em;font-weight:700}.field input{width:100%;padding:14px 13px;border:1px solid var(--line);background:#fff;color:var(--ink);font:14px 'DM Sans';outline:none;transition:border .2s}.field input:focus{border-color:var(--rust)}
+.password-wrap{position:relative}.password-wrap input{padding-right:68px}.show{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--rust);font-size:10px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 24px;font-size:11px}.remember{display:flex;align-items:center;gap:8px;color:var(--muted)}.remember input{accent-color:var(--rust)}.forgot{color:var(--rust);text-decoration:none}.forgot:hover{text-decoration:underline}
+.submit{width:100%;border:0;background:var(--rust);color:white;padding:16px;font:600 10px 'DM Sans';letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s}.submit:hover{background:#85432e}
+.message{display:none;margin-top:16px;padding:12px;background:#f1eadf;border-left:3px solid var(--olive);font-size:12px;line-height:1.6;color:#555447}.message.show{display:block}
+.demo-note{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;line-height:1.7;color:var(--muted)}.demo-note strong{color:var(--rust);letter-spacing:.08em;text-transform:uppercase}
+.back{display:inline-block;margin-top:24px;font-size:11px;color:var(--muted);text-decoration:none}.back:hover{color:var(--rust)}
+@media(max-width:780px){.page{grid-template-columns:1fr}.visual{min-height:250px;padding:25px 26px 30px}.visual:before{width:280px;height:280px;right:-100px;top:-80px}.visual:after{width:190px;height:190px;right:-55px;top:-35px}.visual-copy{margin:38px 0 24px}.visual h1{font-size:42px;margin:10px 0}.visual-copy p{font-size:12px;margin:0}.visual-foot{font-size:9px}.content{padding:28px 18px 42px}.card{width:min(440px,100%);padding:30px 25px}.card .eyebrow{margin-top:26px}h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="visual" aria-label="MESA introduction">
+    <div class="brand">MESA<span>.</span></div>
+    <div class="visual-copy">
+      <div class="eyebrow">A little space behind the table</div>
+      <h1>Good food.<br>Thoughtfully served.</h1>
+      <p>Your quiet corner to keep the details in order — from the menu on the table to the stories behind every dish.</p>
+    </div>
+    <div class="visual-foot">MESA · RESTAURANT OWNER PORTAL</div>
+  </section>
+  <main class="content">
+    <section class="card">
+      <div class="card-brand">MESA<span>.</span></div>
+      <div class="eyebrow">OWNER ACCESS</div>
+      <h2>Welcome back.</h2>
+      <p class="intro">Sign in to manage your restaurant, update your menu, and share what's fresh.</p>
+      <form id="login-form">
+        <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required></div>
+        <div class="field"><label for="password">PASSWORD</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="show" id="toggle-password" type="button" aria-label="Show password">SHOW</button></div></div>
+        <div class="options"><label class="remember"><input type="checkbox" id="remember"> Remember me</label><a class="forgot" href="#" id="forgot">Forgot password?</a></div>
+        <button class="submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+      </form>
+      <div class="demo-note"><strong>Design preview</strong><br>This is a visual mockup only. Sign-in, password recovery, and remember-me are not connected to an account yet.</div>
+      <a class="back" href="./index.html">← Back to the MESA website</a>
+    </section>
+  </main>
+</div>
+<script>
+const form=document.getElementById('login-form');
+const password=document.getElementById('password');
+const toggle=document.getElementById('toggle-password');
+const message=document.getElementById('message');
+toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?'HIDE':'SHOW';toggle.setAttribute('aria-label',visible?'Hide password':'Show password');});
+form.addEventListener('submit',event=>{event.preventDefault();message.textContent='This is only a preview. Your details have not been sent or saved. We will connect this page to the MESA owner account when the design is ready.';message.classList.add('show');});
+document.getElementById('forgot').addEventListener('click',event=>{event.preventDefault();message.textContent='Password recovery will be connected when we enable real sign-in.';message.classList.add('show');});
+</script>
+</body>
+</html>
